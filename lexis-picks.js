@@ -28,9 +28,9 @@ function productCard(product, retailer) {
   const visual = document.createElement('div');
   visual.className = 'picks-visual';
   const placeholder = document.createElement('span');
-  placeholder.textContent = 'Product photo pending';
+  placeholder.textContent = 'Product image not displayed';
   const photoUrl = linkUrl(product.imagePath, true);
-  if (photoUrl && product.imageAlt) {
+  if (photoUrl && product.imageAlt && product.imageLicenseStatus === 'verified') {
     const photo = document.createElement('img');
     photo.alt = product.imageAlt;
     photo.loading = 'lazy';
